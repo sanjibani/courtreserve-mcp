@@ -33,6 +33,7 @@ The audit sink defaults to stderr. Override via env var::
 This module is intentionally dependency-free (stdlib only) so it works in
 every MCP without adding to pyproject.toml dependencies.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -121,8 +122,11 @@ class _AuditRecord:
         self._is_error = False
         self._error_type: str | None = None
 
-    def set_result(self, result: str) -> None:
-        self._result_size = len(result.encode("utf-8"))
+    def set_result(self, result: str | None) -> None:
+        if result is None:
+            self._result_size = 0
+        else:
+            self._result_size = len(str(result).encode("utf-8"))
 
     def set_error(self, exc: BaseException) -> None:
         self._is_error = True
@@ -144,11 +148,7 @@ class _AuditRecord:
 
 
 def _utc_now_iso() -> str:
-    return (
-        datetime.now(timezone.utc)
-        .isoformat(timespec="milliseconds")
-        .replace("+00:00", "Z")
-    )
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 @contextmanager

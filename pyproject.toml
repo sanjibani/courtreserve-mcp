@@ -1,14 +1,25 @@
 [project]
 name = "courtreserve_mcp"
 dynamic = ["version"]
-description = "MCP server for the CourtReserve API"
+description = "MCP server for CourtReserve - the racquet-sports club management platform (tennis, pickleball, padel, racquetball, squash, badminton). 22 tools for members, memberships, families, reservations, events, registrations, transactions, courts, and locations. HTTP Basic auth (Org_<id> username + password). isError-compliance, JSONL audit logging, retry with exponential backoff."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
     { name = "Sanjibani Choudhury", email = "schoudhury1991@gmail.com" },
 ]
-keywords = ["mcp", "model-context-protocol", "courtreserve_mcp"]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "courtreserve",
+    "racquet-sports",
+    "tennis",
+    "pickleball",
+    "padel",
+    "club-management",
+    "ai-agent",
+    "llm-tools",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -32,9 +43,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sanjibani/courtreserve_mcp"
-Issues = "https://github.com/sanjibani/courtreserve_mcp/issues"
-Changelog = "https://github.com/sanjibani/courtreserve_mcp/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/sanjibani/courtreserve-mcp"
+Issues = "https://github.com/sanjibani/courtreserve-mcp/issues"
+Changelog = "https://github.com/sanjibani/courtreserve-mcp/blob/main/CHANGELOG.md"
 "Other MCPs" = "https://github.com/sanjibani?q=-mcp"
 "Custom MCP engagements" = "https://sanjibani.github.io/mcp-services/"
 
@@ -50,7 +61,7 @@ dev = [
 ]
 
 [project.scripts]
-courtreserve_mcp = "courtreserve_mcp.server:main"
+courtreserve-mcp = "courtreserve_mcp.server:main"
 
 [build-system]
 requires = ["hatchling"]
